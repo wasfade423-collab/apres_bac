@@ -1,0 +1,183 @@
+<DOCTYPE html>
+    <html lang="fr-FR">
+        <head>
+            <title>enseignementsuperieur</title>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <style>
+                .form{
+                    text-align: center;
+                    
+                }
+                fieldset{
+                    border-radius: 20px;
+                    
+                }
+                .piec{
+                    border-top: 1px solid black;
+                }
+                header h3{
+                    text-align: center;
+                }
+                nav li{
+                    list-style-type: none;
+                    padding: 12px;
+                    
+                }
+                nav li:hover{
+                    background-color: #9deeb986;
+                    border-top: 2px solid #9deeb927;
+                }
+                nav li a{
+                    text-decoration: none;
+                    color: black;
+                }
+                .vert{
+                    background-color: green;
+                }
+                nav{
+                    background-color: blue;
+                }
+                nav ul {
+                    justify-content: center;
+                    padding: 15px;
+                    display: flex;
+                }
+                footer{
+                    text-align: center;
+                    background-color: black;
+                    color: white;
+                    padding: 10px;
+                }
+            </style>
+        </head>
+        <body>
+            <header>
+                <h3>DIRECTION DES EXAMENS ET CONCOURS</h3>
+                <nav>
+                    <ul>
+                        <li><a href="accueil.html">Accueil </a> </li>
+                        <li><a href="insc.html">S'Inscrire </a> </li>
+                        <li><a href="mod.html">Modifier </a> </li>
+                        <li><a  href="podt.html">Postuler </a> </li>
+                    </ul>
+                </nav>
+            </header>
+            <article>
+                <div class="form">
+                    <fieldset>
+                        <legend>ETAPE 1: RENSEIGNEMENTS SUR LE CANDIDAT</legend>
+                        <form method="post" action="php/conc.php">
+                            <label for="numt"> N° Inscript° BAC/DT :</label><br>
+                            <input type="number" id="numt" name="numt"><br>
+                            <label for="annb">Année obtention BAC/DT: </label><br>
+                            <select name="ann">
+                                <option>Sélectionnez Année </option>
+                                <option>2025</option>
+                                <option>2024</option>
+                            </select><br>
+                            <label for="sery">Série BAC/DT</label><br>
+                            <select name="sery">
+                                <optgroup value="BAC">
+                                    <option>Sélectionnez une série</option>
+                                    <option>C</option>
+                                    <option>D</option>
+                                    <option>A1</option>
+                                    <option>B</option>
+                                    <option>A2</option>
+                                </optgroup>
+                                <optgroup value="DT" >
+                                    <option>OBB</option>
+                                    <option>EL</option>
+                                    <option>PM</option>
+                                    <option>EFS</option>
+                                    <option>TOUR</option>
+                                    <option>EA</option>
+                                    <option>FM</option>
+                                    <option>HR</option>
+                                    <option>MMV</option>
+                                    <option>FC</option>
+                                    <option>IMI</option>
+                                    <option>MA</option>
+                                    <option>BTP</option>
+                                </optgroup>
+                            </select><br>
+                            <label for="nom">NOM :</label><br>
+                            <input type="text" id="nom" name="nom"><br>
+                            <label for="pnom">Prénoms</label><br>
+                            <input type="text" id="pnom" name="pnom"><br>
+                            <label for="sexe">Sexe</label><br>
+                            <input type="radio" name="sexe" value="mas"><span>Masulin </span>
+                            <input type="radio" name="sexe" value="fem"><span>Féminin </span><br>
+                            <label for="birth">Etes vous né Vers en En?: </label><br>
+                            <label for="fix">Date normale</label>
+                            <input type="radio" name="birth" value="fix">
+                            <label for="en">Né En </label>
+                            <input type="radio" name="birth" value="en">
+                            <label for="vers">Né vers</label>
+                            <input type="radio" name="birth" value="vers"><br>
+                            <label for="date" id="label" >Date de naissance: </label><br>
+                            <input type="date" id="input" name="datte"><br>
+
+
+                            <label for="lie">Lieu de naissance: </label><br>
+                            <input type="text" id="lie" name="lie" placeholder="LIEU DE NAISSANCE TEL DANS SUR L'ACTE DE NAISSANCE"><br>
+                            <label for="nat">Nationalité: </label><br>
+                            <input type="text" id="nat" name="nat"><br>
+                            <label for="vil">Ville de Résidence: </label><br>
+                            <input type="text" id="vil" name="vil"><br>
+
+                            <label for="num">N° de téléphone: </label><br>
+                            <input type="number" id="num" name="num"><br>
+
+                            <label for="mail">Adresse email: </label><br>
+                            <input type="email" id="mail" name="mail" placeholder="Votre Email fonctionnel"><br>
+
+                            <div class="piec">
+                                <p>Pièces justificatives à joindre (Format Photo jpeg, png,ou gif)</p>
+                                <p>(Taille chaque fichier inf. ou égale 1Mo): </p>
+
+                                <label for="fich">Carte d'Identité nationale: </label><br>
+                                <input type="file" id="fich" name="fich">
+
+
+                                <br>
+                                <input type="submit" class="vert" value="Enregitrer"><br><br>
+                                <input type="submit" class="vert" value="Annuler"><br>
+                            </div>
+                        </form>
+                    </fieldset>
+                </div>
+                
+            </article>
+            <footer>
+                <p>&copy; Copyright by DEC.</p>
+            </footer>
+            <script>
+                const label = document.getElementById('label');
+                const  input = document.getElementById('input');
+                const radios = document.querySelectorAll('input[name="birth"]');
+
+                radios.forEach(radio => {
+                    radio.addEventListener('change',() =>{
+                        if(radio.checked){
+                            switch(radio.value){
+                                case 'fix': {
+                                    input.type = 'date';
+                                    label.textContent = 'Date de naissance: ';
+                                }break;
+                                case 'en':{
+                                    input.type = 'number';
+                                    label.textContent = 'Année: ';
+                                }break;
+                                case 'vers':{
+                                    input.type = 'number';
+                                    label.textContent = 'Année: ';
+                                }break;
+                            }
+                        }
+                    })
+                });
+            </script>
+        </body>
+    </html>
